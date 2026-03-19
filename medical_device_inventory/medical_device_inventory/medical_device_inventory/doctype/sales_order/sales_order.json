@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-03-20 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "customer",
+  "col_break_1",
+  "order_date",
+  "expected_delivery_date",
+  "status",
+  "section_break_1",
+  "items",
+  "section_break_2",
+  "total_amount",
+  "col_break_2",
+  "invoice_amount",
+  "invoice_verified",
+  "section_break_3",
+  "notes",
+  "invoice_status",
+  "receipt_status",
+  "received_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "单据编号",
+   "options": "SO-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "客户名称",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "订单日期",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "expected_delivery_date",
+   "fieldtype": "Date",
+   "label": "预计发货日期"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状态",
+   "options": "草稿\n已确认\n部分发货\n已完成\n已取消",
+   "default": "草稿",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "品目明细"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "品目明细",
+   "options": "Sales Order Item"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "财务汇总"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "订单总金额"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice_amount",
+   "fieldtype": "Currency",
+   "label": "已开发票金额"
+  },
+  {
+   "fieldname": "invoice_verified",
+   "fieldtype": "Check",
+   "label": "发票已核销"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "备注"
+  },
+  {
+   "fieldname": "invoice_status",
+   "fieldtype": "Select",
+   "label": "开票状态",
+   "options": "未开票\n已开票",
+   "default": "未开票",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_status",
+   "fieldtype": "Select",
+   "label": "回款状态",
+   "options": "未回款\n部分回款\n已回款",
+   "default": "未回款",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_amount",
+   "fieldtype": "Currency",
+   "label": "已回款金额",
+   "default": "0",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-03-20 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Medical Device Inventory",
+ "name": "Sales Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "All",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
